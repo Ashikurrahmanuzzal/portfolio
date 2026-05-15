@@ -1,0 +1,940 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Md. Ashikur Rahman | Professional Portfolio</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@700&display=swap');
+        
+        body { font-family: 'Inter', sans-serif; scroll-behavior: smooth; }
+        .serif-font { font-family: 'Playfair Display', serif; }
+        
+        /* Removed the Gemini-style gradient and replaced it with a solid professional blue */
+        .text-gradient {
+            color: #2563eb; 
+        }
+
+        /* Interactive Robot Guide Styles */
+        #robot-companion {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 80px;
+            height: 80px;
+            z-index: 9999;
+            pointer-events: none;
+            animation: float 3s ease-in-out infinite;
+            filter: drop-shadow(0 10px 15px rgba(0,0,0,0.15));
+        }
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-15px); }
+        }
+        .robot-body { fill: #ffffff; stroke: #cbd5e1; stroke-width: 2; }
+        .robot-eye { fill: #1e293b; }
+        .robot-screen { fill: #f1f5f9; }
+        .robot-antenna { stroke: #3b82f6; stroke-width: 3; }
+        @keyframes blink {
+            0%, 90%, 100% { transform: scaleY(1); }
+            95% { transform: scaleY(0.1); }
+        }
+        .eye-ball { animation: blink 4s infinite; transform-origin: center; }
+    </style>
+</head>
+<body class="antialiased selection:bg-blue-200 selection:text-blue-900">
+
+    <!-- Robot Companion -->
+    <div id="robot-companion">
+        <svg viewBox="0 0 100 100" width="100%" height="100%">
+            <!-- Antenna -->
+            <line x1="50" y1="24" x2="50" y2="10" class="robot-antenna" />
+            <circle cx="50" cy="10" r="5" fill="#3b82f6">
+                <animate attributeName="fill" values="#3b82f6;#8b5cf6;#3b82f6" dur="2s" repeatCount="indefinite" />
+            </circle>
+            <!-- Body -->
+            <rect x="15" y="24" width="70" height="60" rx="25" class="robot-body" />
+            <!-- Face Screen -->
+            <rect x="25" y="32" width="50" height="34" rx="12" class="robot-screen" />
+            <!-- Blush -->
+            <circle cx="33" cy="52" r="4" fill="#fbcfe8" opacity="0.8" />
+            <circle cx="67" cy="52" r="4" fill="#fbcfe8" opacity="0.8" />
+            <!-- Eyes Group -->
+            <g id="eyes">
+                <circle cx="40" cy="44" r="6" class="robot-eye eye-ball" />
+                <circle cx="60" cy="44" r="6" class="robot-eye eye-ball" />
+                <!-- Cute Eye Glints -->
+                <circle cx="38" cy="42" r="2" fill="#ffffff" class="eye-ball" />
+                <circle cx="58" cy="42" r="2" fill="#ffffff" class="eye-ball" />
+            </g>
+            <!-- Friendly Cute Smile -->
+            <path d="M44 56 Q50 60 56 56" fill="none" stroke="#94a3b8" stroke-width="2.5" stroke-linecap="round" />
+        </svg>
+    </div>
+
+    <nav class="fixed w-full z-40 top-0 transition-all duration-300" id="navbar">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <div class="flex-shrink-0 flex items-center">
+                    <a href="#" class="text-xl md:text-2xl font-bold serif-font text-slate-900 tracking-tight" id="logo-text">Md. Ashikur Rahman</a>
+                </div>
+                <!-- Desktop Menu -->
+                <div class="hidden md:flex space-x-6 items-center">
+                    <a href="#about" class="text-xs font-semibold text-slate-600 hover:text-blue-600 transition-colors uppercase tracking-wider">About</a>
+                    <a href="#academic" class="text-xs font-semibold text-slate-600 hover:text-blue-600 transition-colors uppercase tracking-wider">Education</a>
+                    <a href="#projects" class="text-xs font-semibold text-slate-600 hover:text-blue-600 transition-colors uppercase tracking-wider">Projects</a>
+                    <a href="#awards" class="text-xs font-semibold text-slate-600 hover:text-blue-600 transition-colors uppercase tracking-wider">Awards</a>
+                    <a href="#professional" class="text-xs font-semibold text-slate-600 hover:text-blue-600 transition-colors uppercase tracking-wider">Career</a>
+                    <a href="#creative" class="text-xs font-semibold text-slate-600 hover:text-blue-600 transition-colors uppercase tracking-wider">Graphics</a>
+                    <a href="#video" class="text-xs font-semibold text-slate-600 hover:text-blue-600 transition-colors uppercase tracking-wider">Video</a>
+                    <a href="#contact" class="px-5 py-2 text-xs font-bold rounded-full bg-slate-900 text-white hover:bg-blue-600 transition-all shadow-md uppercase tracking-wider">Contact</a>
+                </div>
+                <!-- Mobile menu button -->
+                <div class="md:hidden flex items-center">
+                    <button id="mobile-menu-btn" class="text-slate-600 hover:text-slate-900 focus:outline-none p-2">
+                        <i class="fas fa-bars text-xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white/95 backdrop-blur-md shadow-lg absolute w-full border-t border-slate-100">
+            <div class="px-4 pt-2 pb-6 space-y-2">
+                <a href="#about" class="block px-3 py-3 rounded-md text-base font-medium text-slate-700 hover:bg-slate-50 hover:text-blue-600 mobile-link">About</a>
+                <a href="#academic" class="block px-3 py-3 rounded-md text-base font-medium text-slate-700 hover:bg-slate-50 hover:text-blue-600 mobile-link">Education</a>
+                <a href="#projects" class="block px-3 py-3 rounded-md text-base font-medium text-slate-700 hover:bg-slate-50 hover:text-blue-600 mobile-link">Projects</a>
+                <a href="#awards" class="block px-3 py-3 rounded-md text-base font-medium text-slate-700 hover:bg-slate-50 hover:text-blue-600 mobile-link">Awards</a>
+                <a href="#professional" class="block px-3 py-3 rounded-md text-base font-medium text-slate-700 hover:bg-slate-50 hover:text-blue-600 mobile-link">Career</a>
+                <a href="#creative" class="block px-3 py-3 rounded-md text-base font-medium text-slate-700 hover:bg-slate-50 hover:text-blue-600 mobile-link">Graphics</a>
+                <a href="#video" class="block px-3 py-3 rounded-md text-base font-medium text-slate-700 hover:bg-slate-50 hover:text-blue-600 mobile-link">Video</a>
+                <a href="#contact" class="block px-3 py-3 mt-4 text-center rounded-md text-base font-medium bg-slate-900 text-white hover:bg-blue-600 mobile-link">Contact Me</a>
+            </div>
+        </div>
+    </nav>
+
+    <section id="hero" class="relative pt-32 pb-20 lg:pt-48 lg:pb-32 overflow-hidden bg-white">
+        <div class="absolute inset-0 z-0 pointer-events-none">
+            <div class="absolute top-0 right-0 -mr-20 -mt-20 w-96 h-96 rounded-full bg-blue-50/50 blur-3xl"></div>
+            <div class="absolute bottom-0 left-0 -ml-20 -mb-20 w-80 h-80 rounded-full bg-purple-50/50 blur-3xl"></div>
+        </div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid lg:grid-cols-2 gap-12 lg:gap-8 items-center">
+                <div class="text-center lg:text-left">
+                    <h1 class="fade-in-up delay-100 text-5xl md:text-6xl lg:text-7xl font-bold text-slate-900 leading-tight mb-6 serif-font">
+                        Community Leader.<br>
+                        <span class="text-gradient">Facilitator.</span><br>
+                        Communicator.
+                    </h1>
+                    <p class="fade-in-up delay-200 mt-4 text-lg md:text-xl text-slate-600 max-w-2xl mx-auto lg:mx-0 mb-8 leading-relaxed">
+                        A Mass Communication and Journalism graduate with a passion for digital media, leadership, and social impact, bridging the gap between academia and professional development.
+                    </p>
+                    <div class="fade-in-up delay-300 flex flex-col sm:flex-row gap-4 justify-center lg:justify-start">
+                        <a href="#projects" class="inline-flex justify-center items-center px-8 py-4 border border-transparent text-base font-medium rounded-full shadow-sm text-white bg-slate-900 hover:bg-blue-600 transition-colors duration-300">
+                            View My Projects
+                        </a>
+                        <a href="https://www.linkedin.com/in/md-ashikur551/" target="_blank" class="inline-flex justify-center items-center px-8 py-4 border border-slate-300 text-base font-medium rounded-full text-slate-700 bg-white hover:bg-slate-50 transition-colors duration-300">
+                            <i class="fab fa-linkedin mr-2"></i> LinkedIn Profile
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="fade-in-up delay-200 relative lg:ml-auto mx-auto w-full max-w-md lg:max-w-none">
+                    <div class="relative w-full aspect-square md:aspect-[4/5] rounded-2xl overflow-hidden shadow-2xl ring-1 ring-slate-900/5">
+                        <img src="https://i.postimg.cc/15RGpBCz/Untitled-design.png" alt="Md. Ashikur Rahman - Professional Headshot" class="object-cover w-full h-full object-center" onerror="this.src='https://images.unsplash.com/photo-1544717297-fa95b6ee9643?q=80&w=2069&auto=format&fit=crop'">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="about" class="py-24 bg-slate-50 relative border-t border-slate-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold text-slate-900 serif-font mb-4">About Me</h2>
+                <div class="w-24 h-1 bg-blue-500 mx-auto rounded-full"></div>
+            </div>
+            
+            <div class="grid md:grid-cols-3 gap-12">
+                <div class="md:col-span-2 space-y-6 text-lg text-slate-600 leading-relaxed">
+                    <p>
+                        I am a <strong class="text-slate-900 font-semibold bg-blue-50 px-1 rounded">Mass Communication and Journalism graduate</strong> from Khulna University, building a multifaceted career at the <strong class="text-slate-900 font-semibold">intersection of media, leadership, and community development</strong>. My academic journey has provided me with a strong foundation in storytelling, audience engagement, and digital ethics.
+                    </p>
+                    <p>
+                        My experience extends from facilitating educational initiatives for marginalized children to leading student-led career development strategies. I am driven by the belief that <strong class="text-slate-900 font-semibold bg-purple-50 px-1 rounded">effective communication can empower communities</strong> and create lasting social change.
+                    </p>
+                    <p>
+                        Expert in digital tools like <strong class="text-blue-600 font-semibold">Kobo Toolbox and NVivo</strong>, and a skilled content creator using <strong class="text-blue-600 font-semibold">Adobe Creative Suite</strong>, I focus on bridging gaps through digital media and stakeholder management.
+                    </p>
+                </div>
+                
+                <div class="space-y-6">
+                    <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-100">
+                        <h3 class="text-xl font-bold text-slate-900 mb-4 serif-font">Core Expertise</h3>
+                        <ul class="space-y-3">
+                            <li class="flex items-center text-slate-600"><i class="fas fa-check-circle text-blue-500 mr-3"></i> Community Mobilization</li>
+                            <li class="flex items-center text-slate-600"><i class="fas fa-check-circle text-blue-500 mr-3"></i> Crisis Response & Recovery</li>
+                            <li class="flex items-center text-slate-600"><i class="fas fa-check-circle text-blue-500 mr-3"></i> Employer Branding</li>
+                            <li class="flex items-center text-slate-600"><i class="fas fa-check-circle text-blue-500 mr-3"></i> Project Coordination</li>
+                            <li class="flex items-center text-slate-600"><i class="fas fa-check-circle text-blue-500 mr-3"></i> Technical Reporting (NVivo)</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Academic Journey Section -->
+    <section id="academic" class="py-24 bg-white relative border-b border-slate-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <span class="text-blue-600 font-semibold tracking-wider text-sm uppercase">Education</span>
+                <h2 class="text-3xl md:text-4xl font-bold text-slate-900 serif-font mt-2">Academic Journey</h2>
+                <div class="w-24 h-1 bg-blue-500 mx-auto rounded-full mt-4"></div>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- Degree 1 -->
+                <div class="bg-slate-50 rounded-2xl p-8 border border-slate-100 hover:shadow-md transition-shadow">
+                    <div class="w-12 h-12 bg-blue-100 rounded-xl flex items-center justify-center text-blue-600 mb-6">
+                        <i class="fas fa-university text-xl"></i>
+                    </div>
+                    <span class="text-slate-500 text-xs font-bold uppercase tracking-widest block mb-2">2022 - 2025</span>
+                    <h3 class="text-xl font-bold text-slate-900 mb-2 serif-font">BSS, Mass Communication & Journalism</h3>
+                    <p class="text-blue-600 font-medium mb-4">Khulna University</p>
+                </div>
+
+                <!-- Degree 2 -->
+                <div class="bg-slate-50 rounded-2xl p-8 border border-slate-100 hover:shadow-md transition-shadow">
+                    <div class="w-12 h-12 bg-purple-100 rounded-xl flex items-center justify-center text-purple-600 mb-6">
+                        <i class="fas fa-school text-xl"></i>
+                    </div>
+                    <span class="text-slate-500 text-xs font-bold uppercase tracking-widest block mb-2">2017 - 2019</span>
+                    <h3 class="text-xl font-bold text-slate-900 mb-2 serif-font">Higher Secondary Certificate (Commerce)</h3>
+                    <p class="text-purple-600 font-medium mb-4">Brindaban Govt College, Habiganj</p>
+                </div>
+
+                <!-- Degree 3 -->
+                <div class="bg-slate-50 rounded-2xl p-8 border border-slate-100 hover:shadow-md transition-shadow">
+                    <div class="w-12 h-12 bg-emerald-100 rounded-xl flex items-center justify-center text-emerald-600 mb-6">
+                        <i class="fas fa-book text-xl"></i>
+                    </div>
+                    <span class="text-slate-500 text-xs font-bold uppercase tracking-widest block mb-2">2017</span>
+                    <h3 class="text-xl font-bold text-slate-900 mb-2 serif-font">Secondary School Certificate (General)</h3>
+                    <p class="text-emerald-600 font-medium mb-4">Itakhola Senior Alim Madrasha, Habiganj</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="py-24 bg-slate-50 relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row justify-between items-end mb-16">
+                <div>
+                    <span class="text-blue-600 font-semibold tracking-wider text-sm uppercase">Impact Initiatives</span>
+                    <h2 class="text-3xl md:text-4xl font-bold text-slate-900 serif-font mt-2">Major Projects</h2>
+                </div>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- Project 1: Project Sarothi -->
+                <article class="project-card bg-white rounded-2xl border border-slate-100 overflow-hidden flex flex-col h-full">
+                    <div class="project-image-container relative h-48">
+                        <img src="https://i.postimg.cc/d1vb6gZ2/625314101-122109937317197629-1451019653612391873-n.jpg" alt="Crisis Response" class="w-full h-full object-cover">
+                        <div class="absolute top-4 left-4 bg-slate-900/80 backdrop-blur text-white text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wide">
+                            Team Lead
+                        </div>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col">
+                        <h3 class="text-xl font-bold text-slate-900 mb-2 serif-font">Project Sarothi (Tori)</h3>
+                        <p class="text-slate-600 text-sm mb-6 leading-relaxed flex-1">
+                            Mobilizing and training youth in disaster-prone areas to maintain uninterrupted education during emergencies. Empowering local "Sarothis" as resilient leaders to drive grassroots crisis response.
+                        </p>
+                        <div class="mt-auto">
+                            <a href="https://www.facebook.com/profile.php?id=61585928884675" target="_blank" class="inline-flex items-center text-blue-600 text-sm font-semibold hover:text-blue-800 transition-colors">
+                                View Details <i class="fas fa-external-link-alt ml-2 text-xs"></i>
+                            </a>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Project 2: Swanirvar Pathshala -->
+                <article class="project-card bg-white rounded-2xl border border-slate-100 overflow-hidden flex flex-col h-full">
+                    <div class="project-image-container relative h-48">
+                        <img src="https://i.postimg.cc/sfKMYrGt/Screenshot-2026-05-15-152343.png" alt="Education" class="w-full h-full object-cover">
+                        <div class="absolute top-4 left-4 bg-blue-600/90 backdrop-blur text-white text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wide">
+                            Co-Founder
+                        </div>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col">
+                        <h3 class="text-xl font-bold text-slate-900 mb-2 serif-font">Swanirvar Pathshala</h3>
+                        <p class="text-slate-600 text-sm mb-6 leading-relaxed flex-1">
+                            Empowering underprivileged students facing socio-economic and environmental challenges. Mobilized 100+ participants and managed field logistics to develop environmentally conscious future leaders.
+                        </p>
+                        <div class="mt-auto">
+                            <a href="https://www.facebook.com/SwanivarPathshala" target="_blank" class="inline-flex items-center text-blue-600 text-sm font-semibold hover:text-blue-800 transition-colors">
+                                Explore <i class="fas fa-external-link-alt ml-2 text-xs"></i>
+                            </a>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Project 3: The Democratic Lens -->
+                <article class="project-card bg-white rounded-2xl border border-slate-100 overflow-hidden flex flex-col h-full">
+                    <div class="project-image-container relative h-48">
+                        <img src="https://i.postimg.cc/SxdCjM79/474745275-122107522034723055-7603046195540451864-n.jpg" alt="Civic Engagement" class="w-full h-full object-cover">
+                        <div class="absolute top-4 left-4 bg-purple-600/90 backdrop-blur text-white text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wide">
+                            Team Lead
+                        </div>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col">
+                        <h3 class="text-xl font-bold text-slate-900 mb-2 serif-font">The Democratic Lens</h3>
+                        <p class="text-slate-600 text-sm mb-6 leading-relaxed flex-1">
+                            A USAID-backed project. Organized sessions and facilitated interactive dialogues with over 50 university students. Spearheaded the "Amar Chokhe Democracy" competition to foster civic awareness.
+                        </p>
+                        <div class="mt-auto flex flex-col items-start gap-2">
+                            <span class="inline-flex items-center text-slate-500 text-xs font-semibold">
+                                USAID • Jan 2025 - Feb 2025
+                            </span>
+                            <a href="https://www.facebook.com/share/p/1RX6H4xVmB/" target="_blank" class="inline-flex items-center text-blue-600 text-sm font-semibold hover:text-blue-800 transition-colors">
+                                View Details <i class="fas fa-external-link-alt ml-2 text-xs"></i>
+                            </a>
+                        </div>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- Awards Section -->
+    <section id="awards" class="py-24 bg-slate-900 text-white relative border-y border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <span class="text-blue-400 font-semibold tracking-wider text-sm uppercase">Recognition</span>
+                <h2 class="text-3xl md:text-4xl font-bold serif-font mt-2">Awards & Achievements</h2>
+                <div class="w-24 h-1 bg-blue-500 mx-auto rounded-full mt-4"></div>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- Achievement 1 -->
+                <div class="bg-white/5 border border-white/10 rounded-2xl p-8 hover:bg-white/10 transition-colors group">
+                    <div class="flex justify-between items-start mb-6">
+                        <div class="w-14 h-14 bg-blue-600/20 rounded-xl flex items-center justify-center text-blue-400 group-hover:bg-blue-600 group-hover:text-white transition-all">
+                            <i class="fas fa-rocket text-2xl"></i>
+                        </div>
+                    </div>
+                    <span class="text-slate-400 text-xs font-bold uppercase tracking-widest block mb-2">1 Nov 2025</span>
+                    <h3 class="text-xl font-bold mb-3 serif-font">UIHP Innovation Fund</h3>
+                    <p class="text-slate-400 text-sm leading-relaxed mb-6">
+                        Secured funding for startup initiative, <strong>Prohori AI</strong>. Successfully pitching and funding this project demonstrates strong proposal development, resource management, and stakeholder engagement skills.
+                    </p>
+                    <a href="https://postimg.cc/hXXTFKjj" target="_blank" class="block overflow-hidden rounded-xl border border-white/10 hover:border-blue-400/50 transition-colors">
+                        <img src="https://i.postimg.cc/6p00v3xd/Screenshot-2026-05-15-160559.png" alt="UIHP Innovation Fund" class="w-full h-32 object-cover opacity-80 group-hover:opacity-100 transition-all duration-500 group-hover:scale-105">
+                    </a>
+                </div>
+
+                <!-- Achievement 2 -->
+                <div class="bg-white/5 border border-white/10 rounded-2xl p-8 hover:bg-white/10 transition-colors group">
+                    <div class="flex justify-between items-start mb-6">
+                        <div class="w-14 h-14 bg-purple-600/20 rounded-xl flex items-center justify-center text-purple-400 group-hover:bg-purple-600 group-hover:text-white transition-all">
+                            <i class="fas fa-users text-2xl"></i>
+                        </div>
+                    </div>
+                    <span class="text-slate-400 text-xs font-bold uppercase tracking-widest block mb-2">15 Oct 2025</span>
+                    <h3 class="text-xl font-bold mb-3 serif-font">Best Team Cohesion Award</h3>
+                    <p class="text-slate-400 text-sm leading-relaxed mb-4">
+                        Awarded at the <strong>IID Policy Hackathon</strong> for exceptional teamwork and synergy under pressure. Recognition of ability to manage group dynamics and drive collaborative problem-solving.
+                    </p>
+                    <a href="https://www.facebook.com/photo.php?fbid=1256106093219365&type=3" target="_blank" class="inline-flex items-center text-purple-400 text-sm font-semibold hover:text-white mb-6">
+                        View Recognition <i class="fas fa-arrow-right ml-2"></i>
+                    </a>
+                    <a href="https://postimg.cc/9wQ1ZGQF" target="_blank" class="block overflow-hidden rounded-xl border border-white/10 hover:border-purple-400/50 transition-colors">
+                        <img src="https://i.postimg.cc/8ch3848W/Screenshot-2026-05-15-154749.png" alt="Best Team Cohesion Award" class="w-full h-32 object-cover opacity-80 group-hover:opacity-100 transition-all duration-500 group-hover:scale-105">
+                    </a>
+                </div>
+
+                <!-- Achievement 3 -->
+                <div class="bg-white/5 border border-white/10 rounded-2xl p-8 hover:bg-white/10 transition-colors group">
+                    <div class="flex justify-between items-start mb-6">
+                        <div class="w-14 h-14 bg-emerald-600/20 rounded-xl flex items-center justify-center text-emerald-400 group-hover:bg-emerald-600 group-hover:text-white transition-all">
+                            <i class="fas fa-medal text-2xl"></i>
+                        </div>
+                    </div>
+                    <span class="text-slate-400 text-xs font-bold uppercase tracking-widest block mb-2">2025</span>
+                    <h3 class="text-xl font-bold mb-3 serif-font">IID Policy Hackathon Top 5</h3>
+                    <p class="text-slate-400 text-sm leading-relaxed mb-6">
+                        Led the team to a top 5 ranking out of 22 competing teams nationally, showcasing innovative policy proposal skills and strategic communication in a high-pressure environment.
+                    </p>
+                    <a href="https://postimg.cc/9wQ1ZGQF" target="_blank" class="block overflow-hidden rounded-xl border border-white/10 hover:border-emerald-400/50 transition-colors">
+                        <img src="https://i.postimg.cc/8ch3848W/Screenshot-2026-05-15-154749.png" alt="IID Policy Hackathon Top 5" class="w-full h-32 object-cover opacity-80 group-hover:opacity-100 transition-all duration-500 group-hover:scale-105">
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Professional & Leadership Section -->
+    <section id="professional" class="py-24 bg-slate-50 relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-2 gap-16">
+                <!-- Professional Roles -->
+                <div>
+                    <span class="text-blue-600 font-semibold tracking-wider text-sm uppercase">Career Path</span>
+                    <h2 class="text-3xl md:text-4xl font-bold text-slate-900 serif-font mt-2 mb-8">Professional Roles</h2>
+                    
+                    <div class="space-y-12">
+                        <div class="relative pl-8 border-l-2 border-slate-200">
+                            <div class="absolute w-3 h-3 bg-blue-600 rounded-full -left-[7px] top-2 border-2 border-white shadow-sm"></div>
+                            <h3 class="text-xl font-bold text-slate-900 serif-font">Employer Branding | UNIFAB</h3>
+                            <p class="text-sm text-slate-500 font-semibold mb-3">March 2025 - Present</p>
+                            <p class="text-slate-600 text-sm leading-relaxed">
+                                Develop and implement social media strategies to promote school attire, ID cards, and export products. Managing online content creation and strategic digital brand presence in the apparel industry.
+                            </p>
+                            <div class="mt-4 grid grid-cols-3 gap-3">
+                                <a href="https://postimg.cc/vDSZJf6v" target="_blank" class="block overflow-hidden rounded-lg border border-slate-200 hover:border-blue-400 transition-colors shadow-sm">
+                                    <img src="https://i.postimg.cc/vDSZJf6v/Screenshot-2026-05-15-160822.png" alt="UNIFAB Social Media Asset 1" class="w-full h-20 object-cover hover:scale-105 transition-transform duration-500">
+                                </a>
+                                <a href="https://postimg.cc/23XSshBw" target="_blank" class="block overflow-hidden rounded-lg border border-slate-200 hover:border-blue-400 transition-colors shadow-sm">
+                                    <img src="https://i.postimg.cc/23XSshBw/Screenshot-2026-05-15-160839.png" alt="UNIFAB Social Media Asset 2" class="w-full h-20 object-cover hover:scale-105 transition-transform duration-500">
+                                </a>
+                                <a href="https://postimg.cc/Wtf1BgJS" target="_blank" class="block overflow-hidden rounded-lg border border-slate-200 hover:border-blue-400 transition-colors shadow-sm">
+                                    <img src="https://i.postimg.cc/Wtf1BgJS/Screenshot-2026-05-15-160856.png" alt="UNIFAB Social Media Asset 3" class="w-full h-20 object-cover hover:scale-105 transition-transform duration-500">
+                                </a>
+                            </div>
+                            <a href="https://www.facebook.com/profile.php?id=61578636737967" target="_blank" class="inline-flex items-center text-blue-600 text-sm font-semibold hover:text-blue-800 transition-colors mt-4">
+                                View Facebook Profile <i class="fas fa-external-link-alt ml-2 text-xs"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Leadership Roles -->
+                <div id="leadership">
+                    <span class="text-purple-600 font-semibold tracking-wider text-sm uppercase">Impact</span>
+                    <h2 class="text-3xl md:text-4xl font-bold text-slate-900 serif-font mt-2 mb-8">Leadership Roles</h2>
+                    
+                    <div class="space-y-10">
+                        <div class="relative pl-8 border-l-2 border-slate-200">
+                            <div class="absolute w-3 h-3 bg-purple-600 rounded-full -left-[7px] top-2 border-2 border-white shadow-sm"></div>
+                            <h3 class="text-xl font-bold text-slate-900 serif-font">Student Focal (Khulna University)</h3>
+                            <p class="text-sm text-slate-500 font-semibold mb-1 uppercase tracking-tighter">FutureNation (UNDP Partnership)</p>
+                            <p class="text-sm text-slate-500 mb-3">Nov 2024 - Present</p>
+                            <p class="text-slate-600 text-sm leading-relaxed">
+                                Bridging youth engagement and UNDP employability programs. Serving as a FutureNation Volunteer (FNV) to facilitate growth resources for thousands of university students.
+                            </p>
+                        </div>
+                        <div class="relative pl-8 border-l-2 border-slate-200">
+                            <div class="absolute w-3 h-3 bg-slate-900 rounded-full -left-[7px] top-2 border-2 border-white shadow-sm"></div>
+                            <h3 class="text-xl font-bold text-slate-900 serif-font">Former Vice President</h3>
+                            <p class="text-sm text-slate-500 font-semibold mb-1 uppercase tracking-tighter">Khulna University Career Club</p>
+                            <p class="text-slate-600 text-sm leading-relaxed">
+                                Managed talent lifecycles for 200+ members and organized 5+ flagship programs including employability masterclasses, the RiDGE Campus Connect, and Career Talks.
+                            </p>
+                            <div class="mt-4 grid grid-cols-2 gap-3">
+                                <a href="https://postimg.cc/9rbH3jSC" target="_blank" class="block overflow-hidden rounded-lg border border-slate-200 hover:border-blue-400 transition-colors shadow-sm">
+                                    <img src="https://i.postimg.cc/9rbH3jSC/Screenshot-2026-05-15-161545.png" alt="KUCC Experience 1" class="w-full h-20 object-cover hover:scale-105 transition-transform duration-500">
+                                </a>
+                                <a href="https://postimg.cc/BPc9nWnT" target="_blank" class="block overflow-hidden rounded-lg border border-slate-200 hover:border-blue-400 transition-colors shadow-sm">
+                                    <img src="https://i.postimg.cc/BPc9nWnT/Whats-App-Image-2026-05-15-at-16-16-57.jpg" alt="KUCC Experience 2" class="w-full h-20 object-cover hover:scale-105 transition-transform duration-500">
+                                </a>
+                            </div>
+                            <a href="https://www.kuccofficial.com/memberinfo/5" target="_blank" class="inline-flex items-center text-blue-600 text-sm font-semibold hover:text-blue-800 transition-colors mt-4">
+                                View KUCC Profile <i class="fas fa-external-link-alt ml-2 text-xs"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Creative Portfolio Section -->
+    <section id="creative" class="py-24 bg-white border-t border-slate-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <span class="text-blue-600 font-semibold tracking-wider text-sm uppercase">Creative Expertise</span>
+                <h2 class="text-3xl md:text-4xl font-bold text-slate-900 serif-font mt-2">Graphic Design</h2>
+                <div class="w-24 h-1 bg-blue-500 mx-auto rounded-full mt-4"></div>
+                <div class="flex flex-wrap justify-center gap-4 mt-8">
+                    <span class="px-4 py-2 bg-slate-50 rounded-lg border border-slate-200 text-xs font-bold text-slate-600 shadow-sm hover:border-red-300 hover:shadow-md transition-all cursor-default"><i class="fab fa-adobe text-red-500 mr-2"></i> Illustrator</span>
+                    <span class="px-4 py-2 bg-slate-50 rounded-lg border border-slate-200 text-xs font-bold text-slate-600 shadow-sm hover:border-blue-300 hover:shadow-md transition-all cursor-default"><i class="fab fa-adobe text-blue-500 mr-2"></i> Photoshop</span>
+                </div>
+            </div>
+
+            <!-- Smart Masonry Gallery -->
+            <div class="columns-2 md:columns-3 lg:columns-4 gap-4 space-y-4">
+                
+                <!-- New Added Design 1 -->
+                <div class="break-inside-avoid group relative rounded-2xl overflow-hidden bg-slate-100 shadow-sm hover:shadow-2xl hover:-translate-y-1 transition-all duration-500 cursor-pointer border border-slate-200/50" onclick="openModal('img-modal', 'https://i.postimg.cc/nrS2CVjs/Screenshot-2026-05-15-165843.png', 'Design Showcase')">
+                    <img src="https://i.postimg.cc/nrS2CVjs/Screenshot-2026-05-15-165843.png" class="w-full h-auto object-cover transition-transform duration-700 group-hover:scale-105" loading="lazy" alt="Design Portfolio">
+                    <div class="absolute inset-0 bg-gradient-to-t from-slate-900/90 via-slate-900/20 to-transparent opacity-0 group-hover:opacity-100 transition-all duration-300 flex items-end justify-center pb-8 backdrop-blur-[2px]">
+                        <span class="transform translate-y-8 group-hover:translate-y-0 transition-all duration-500 inline-flex items-center gap-2 bg-white text-slate-900 px-5 py-2.5 rounded-full font-bold text-xs uppercase tracking-wider shadow-xl">
+                            <i class="fas fa-eye text-blue-600"></i> View Design
+                        </span>
+                    </div>
+                </div>
+
+                <!-- New Added Design 2 -->
+                <div class="break-inside-avoid group relative rounded-2xl overflow-hidden bg-slate-100 shadow-sm hover:shadow-2xl hover:-translate-y-1 transition-all duration-500 cursor-pointer border border-slate-200/50" onclick="openModal('img-modal', 'https://i.postimg.cc/j2YKBKd7/Whats-App-Image-2026-04-05-at-12-02-33.jpg', 'Design Showcase')">
+                    <img src="https://i.postimg.cc/j2YKBKd7/Whats-App-Image-2026-04-05-at-12-02-33.jpg" class="w-full h-auto object-cover transition-transform duration-700 group-hover:scale-105" loading="lazy" alt="Design Portfolio">
+                    <div class="absolute inset-0 bg-gradient-to-t from-slate-900/90 via-slate-900/20 to-transparent opacity-0 group-hover:opacity-100 transition-all duration-300 flex items-end justify-center pb-8 backdrop-blur-[2px]">
+                        <span class="transform translate-y-8 group-hover:translate-y-0 transition-all duration-500 inline-flex items-center gap-2 bg-white text-slate-900 px-5 py-2.5 rounded-full font-bold text-xs uppercase tracking-wider shadow-xl">
+                            <i class="fas fa-eye text-blue-600"></i> View Design
+                        </span>
+                    </div>
+                </div>
+
+                <div class="break-inside-avoid group relative rounded-2xl overflow-hidden bg-slate-100 shadow-sm hover:shadow-2xl hover:-translate-y-1 transition-all duration-500 cursor-pointer border border-slate-200/50" onclick="openModal('img-modal', 'https://i.postimg.cc/Y4J7CzMD/07-10.png', 'Design Showcase')">
+                    <img src="https://i.postimg.cc/Y4J7CzMD/07-10.png" class="w-full h-auto object-cover transition-transform duration-700 group-hover:scale-105" loading="lazy" alt="Design Portfolio">
+                    <div class="absolute inset-0 bg-gradient-to-t from-slate-900/90 via-slate-900/20 to-transparent opacity-0 group-hover:opacity-100 transition-all duration-300 flex items-end justify-center pb-8 backdrop-blur-[2px]">
+                        <span class="transform translate-y-8 group-hover:translate-y-0 transition-all duration-500 inline-flex items-center gap-2 bg-white text-slate-900 px-5 py-2.5 rounded-full font-bold text-xs uppercase tracking-wider shadow-xl">
+                            <i class="fas fa-eye text-blue-600"></i> View Design
+                        </span>
+                    </div>
+                </div>
+
+                <div class="break-inside-avoid group relative rounded-2xl overflow-hidden bg-slate-100 shadow-sm hover:shadow-2xl hover:-translate-y-1 transition-all duration-500 cursor-pointer border border-slate-200/50" onclick="openModal('img-modal', 'https://i.postimg.cc/G4LhWKmG/1.png', 'Design Showcase')">
+                    <img src="https://i.postimg.cc/G4LhWKmG/1.png" class="w-full h-auto object-cover transition-transform duration-700 group-hover:scale-105" loading="lazy" alt="Design Portfolio">
+                    <div class="absolute inset-0 bg-gradient-to-t from-slate-900/90 via-slate-900/20 to-transparent opacity-0 group-hover:opacity-100 transition-all duration-300 flex items-end justify-center pb-8 backdrop-blur-[2px]">
+                        <span class="transform translate-y-8 group-hover:translate-y-0 transition-all duration-500 inline-flex items-center gap-2 bg-white text-slate-900 px-5 py-2.5 rounded-full font-bold text-xs uppercase tracking-wider shadow-xl"><i class="fas fa-eye text-blue-600"></i> View Design</span>
+                    </div>
+                </div>
+
+                <div class="break-inside-avoid group relative rounded-2xl overflow-hidden bg-slate-100 shadow-sm hover:shadow-2xl hover:-translate-y-1 transition-all duration-500 cursor-pointer border border-slate-200/50" onclick="openModal('img-modal', 'https://i.postimg.cc/pyKWy49f/10th-oct.png', 'Design Showcase')">
+                    <img src="https://i.postimg.cc/pyKWy49f/10th-oct.png" class="w-full h-auto object-cover transition-transform duration-700 group-hover:scale-105" loading="lazy" alt="Design Portfolio">
+                    <div class="absolute inset-0 bg-gradient-to-t from-slate-900/90 via-slate-900/20 to-transparent opacity-0 group-hover:opacity-100 transition-all duration-300 flex items-end justify-center pb-8 backdrop-blur-[2px]">
+                        <span class="transform translate-y-8 group-hover:translate-y-0 transition-all duration-500 inline-flex items-center gap-2 bg-white text-slate-900 px-5 py-2.5 rounded-full font-bold text-xs uppercase tracking-wider shadow-xl"><i class="fas fa-eye text-blue-600"></i> View Design</span>
+                    </div>
+                </div>
+
+                <div class="break-inside-avoid group relative rounded-2xl overflow-hidden bg-slate-100 shadow-sm hover:shadow-2xl hover:-translate-y-1 transition-all duration-500 cursor-pointer border border-slate-200/50" onclick="openModal('img-modal', 'https://i.postimg.cc/xkWQ13ng/12-01-2026.png', 'Design Showcase')">
+                    <img src="https://i.postimg.cc/xkWQ13ng/12-01-2026.png" class="w-full h-auto object-cover transition-transform duration-700 group-hover:scale-105" loading="lazy" alt="Design Portfolio">
+                    <div class="absolute inset-0 bg-gradient-to-t from-slate-900/90 via-slate-900/20 to-transparent opacity-0 group-hover:opacity-100 transition-all duration-300 flex items-end justify-center pb-8 backdrop-blur-[2px]">
+                        <span class="transform translate-y-8 group-hover:translate-y-0 transition-all duration-500 inline-flex items-center gap-2 bg-white text-slate-900 px-5 py-2.5 rounded-full font-bold text-xs uppercase tracking-wider shadow-xl"><i class="fas fa-eye text-blue-600"></i> View Design</span>
+                    </div>
+                </div>
+
+                <div class="break-inside-avoid group relative rounded-2xl overflow-hidden bg-slate-100 shadow-sm hover:shadow-2xl hover:-translate-y-1 transition-all duration-500 cursor-pointer border border-slate-200/50" onclick="openModal('img-modal', 'https://i.postimg.cc/Z91m5x4F/12-04601.png', 'Design Showcase')">
+                    <img src="https://i.postimg.cc/Z91m5x4F/12-04601.png" class="w-full h-auto object-cover transition-transform duration-700 group-hover:scale-105" loading="lazy" alt="Design Portfolio">
+                    <div class="absolute inset-0 bg-gradient-to-t from-slate-900/90 via-slate-900/20 to-transparent opacity-0 group-hover:opacity-100 transition-all duration-300 flex items-end justify-center pb-8 backdrop-blur-[2px]">
+                        <span class="transform translate-y-8 group-hover:translate-y-0 transition-all duration-500 inline-flex items-center gap-2 bg-white text-slate-900 px-5 py-2.5 rounded-full font-bold text-xs uppercase tracking-wider shadow-xl"><i class="fas fa-eye text-blue-600"></i> View Design</span>
+                    </div>
+                </div>
+
+                <div class="break-inside-avoid group relative rounded-2xl overflow-hidden bg-slate-100 shadow-sm hover:shadow-2xl hover:-translate-y-1 transition-all duration-500 cursor-pointer border border-slate-200/50" onclick="openModal('img-modal', 'https://i.postimg.cc/4npfnqKK/2.png', 'Design Showcase')">
+                    <img src="https://i.postimg.cc/4npfnqKK/2.png" class="w-full h-auto object-cover transition-transform duration-700 group-hover:scale-105" loading="lazy" alt="Design Portfolio">
+                    <div class="absolute inset-0 bg-gradient-to-t from-slate-900/90 via-slate-900/20 to-transparent opacity-0 group-hover:opacity-100 transition-all duration-300 flex items-end justify-center pb-8 backdrop-blur-[2px]">
+                        <span class="transform translate-y-8 group-hover:translate-y-0 transition-all duration-500 inline-flex items-center gap-2 bg-white text-slate-900 px-5 py-2.5 rounded-full font-bold text-xs uppercase tracking-wider shadow-xl"><i class="fas fa-eye text-blue-600"></i> View Design</span>
+                    </div>
+                </div>
+
+                <div class="break-inside-avoid group relative rounded-2xl overflow-hidden bg-slate-100 shadow-sm hover:shadow-2xl hover:-translate-y-1 transition-all duration-500 cursor-pointer border border-slate-200/50" onclick="openModal('img-modal', 'https://i.postimg.cc/jnhYvVN6/21-feb-back-drop-banner-18x8.png', 'Design Showcase')">
+                    <img src="https://i.postimg.cc/jnhYvVN6/21-feb-back-drop-banner-18x8.png" class="w-full h-auto object-cover transition-transform duration-700 group-hover:scale-105" loading="lazy" alt="Design Portfolio">
+                    <div class="absolute inset-0 bg-gradient-to-t from-slate-900/90 via-slate-900/20 to-transparent opacity-0 group-hover:opacity-100 transition-all duration-300 flex items-end justify-center pb-8 backdrop-blur-[2px]">
+                        <span class="transform translate-y-8 group-hover:translate-y-0 transition-all duration-500 inline-flex items-center gap-2 bg-white text-slate-900 px-5 py-2.5 rounded-full font-bold text-xs uppercase tracking-wider shadow-xl"><i class="fas fa-eye text-blue-600"></i> View Design</span>
+                    </div>
+                </div>
+
+                <div class="break-inside-avoid group relative rounded-2xl overflow-hidden bg-slate-100 shadow-sm hover:shadow-2xl hover:-translate-y-1 transition-all duration-500 cursor-pointer border border-slate-200/50" onclick="openModal('img-modal', 'https://i.postimg.cc/n91fT87T/21-feb-Main-gate-banner-21x5.png', 'Design Showcase')">
+                    <img src="https://i.postimg.cc/n91fT87T/21-feb-Main-gate-banner-21x5.png" class="w-full h-auto object-cover transition-transform duration-700 group-hover:scale-105" loading="lazy" alt="Design Portfolio">
+                    <div class="absolute inset-0 bg-gradient-to-t from-slate-900/90 via-slate-900/20 to-transparent opacity-0 group-hover:opacity-100 transition-all duration-300 flex items-end justify-center pb-8 backdrop-blur-[2px]">
+                        <span class="transform translate-y-8 group-hover:translate-y-0 transition-all duration-500 inline-flex items-center gap-2 bg-white text-slate-900 px-5 py-2.5 rounded-full font-bold text-xs uppercase tracking-wider shadow-xl"><i class="fas fa-eye text-blue-600"></i> View Design</span>
+                    </div>
+                </div>
+
+                <div class="break-inside-avoid group relative rounded-2xl overflow-hidden bg-slate-100 shadow-sm hover:shadow-2xl hover:-translate-y-1 transition-all duration-500 cursor-pointer border border-slate-200/50" onclick="openModal('img-modal', 'https://i.postimg.cc/Cn4pJyDP/21-feb-Rally-banner-12x3.png', 'Design Showcase')">
+                    <img src="https://i.postimg.cc/Cn4pJyDP/21-feb-Rally-banner-12x3.png" class="w-full h-auto object-cover transition-transform duration-700 group-hover:scale-105" loading="lazy" alt="Design Portfolio">
+                    <div class="absolute inset-0 bg-gradient-to-t from-slate-900/90 via-slate-900/20 to-transparent opacity-0 group-hover:opacity-100 transition-all duration-300 flex items-end justify-center pb-8 backdrop-blur-[2px]">
+                        <span class="transform translate-y-8 group-hover:translate-y-0 transition-all duration-500 inline-flex items-center gap-2 bg-white text-slate-900 px-5 py-2.5 rounded-full font-bold text-xs uppercase tracking-wider shadow-xl"><i class="fas fa-eye text-blue-600"></i> View Design</span>
+                    </div>
+                </div>
+
+                <div class="break-inside-avoid group relative rounded-2xl overflow-hidden bg-slate-100 shadow-sm hover:shadow-2xl hover:-translate-y-1 transition-all duration-500 cursor-pointer border border-slate-200/50" onclick="openModal('img-modal', 'https://i.postimg.cc/2LYf4jqc/22-12.png', 'Design Showcase')">
+                    <img src="https://i.postimg.cc/2LYf4jqc/22-12.png" class="w-full h-auto object-cover transition-transform duration-700 group-hover:scale-105" loading="lazy" alt="Design Portfolio">
+                    <div class="absolute inset-0 bg-gradient-to-t from-slate-900/90 via-slate-900/20 to-transparent opacity-0 group-hover:opacity-100 transition-all duration-300 flex items-end justify-center pb-8 backdrop-blur-[2px]">
+                        <span class="transform translate-y-8 group-hover:translate-y-0 transition-all duration-500 inline-flex items-center gap-2 bg-white text-slate-900 px-5 py-2.5 rounded-full font-bold text-xs uppercase tracking-wider shadow-xl"><i class="fas fa-eye text-blue-600"></i> View Design</span>
+                    </div>
+                </div>
+
+                <div class="break-inside-avoid group relative rounded-2xl overflow-hidden bg-slate-100 shadow-sm hover:shadow-2xl hover:-translate-y-1 transition-all duration-500 cursor-pointer border border-slate-200/50" onclick="openModal('img-modal', 'https://i.postimg.cc/D4c35Vsg/24-02.png', 'Design Showcase')">
+                    <img src="https://i.postimg.cc/D4c35Vsg/24-02.png" class="w-full h-auto object-cover transition-transform duration-700 group-hover:scale-105" loading="lazy" alt="Design Portfolio">
+                    <div class="absolute inset-0 bg-gradient-to-t from-slate-900/90 via-slate-900/20 to-transparent opacity-0 group-hover:opacity-100 transition-all duration-300 flex items-end justify-center pb-8 backdrop-blur-[2px]">
+                        <span class="transform translate-y-8 group-hover:translate-y-0 transition-all duration-500 inline-flex items-center gap-2 bg-white text-slate-900 px-5 py-2.5 rounded-full font-bold text-xs uppercase tracking-wider shadow-xl"><i class="fas fa-eye text-blue-600"></i> View Design</span>
+                    </div>
+                </div>
+
+                <div class="break-inside-avoid group relative rounded-2xl overflow-hidden bg-slate-100 shadow-sm hover:shadow-2xl hover:-translate-y-1 transition-all duration-500 cursor-pointer border border-slate-200/50" onclick="openModal('img-modal', 'https://i.postimg.cc/Lqh4XsfM/496bff.png', 'Design Showcase')">
+                    <img src="https://i.postimg.cc/Lqh4XsfM/496bff.png" class="w-full h-auto object-cover transition-transform duration-700 group-hover:scale-105" loading="lazy" alt="Design Portfolio">
+                    <div class="absolute inset-0 bg-gradient-to-t from-slate-900/90 via-slate-900/20 to-transparent opacity-0 group-hover:opacity-100 transition-all duration-300 flex items-end justify-center pb-8 backdrop-blur-[2px]">
+                        <span class="transform translate-y-8 group-hover:translate-y-0 transition-all duration-500 inline-flex items-center gap-2 bg-white text-slate-900 px-5 py-2.5 rounded-full font-bold text-xs uppercase tracking-wider shadow-xl"><i class="fas fa-eye text-blue-600"></i> View Design</span>
+                    </div>
+                </div>
+
+                <div class="break-inside-avoid group relative rounded-2xl overflow-hidden bg-slate-100 shadow-sm hover:shadow-2xl hover:-translate-y-1 transition-all duration-500 cursor-pointer border border-slate-200/50" onclick="openModal('img-modal', 'https://i.postimg.cc/qt9rvx4m/8-25.png', 'Design Showcase')">
+                    <img src="https://i.postimg.cc/qt9rvx4m/8-25.png" class="w-full h-auto object-cover transition-transform duration-700 group-hover:scale-105" loading="lazy" alt="Design Portfolio">
+                    <div class="absolute inset-0 bg-gradient-to-t from-slate-900/90 via-slate-900/20 to-transparent opacity-0 group-hover:opacity-100 transition-all duration-300 flex items-end justify-center pb-8 backdrop-blur-[2px]">
+                        <span class="transform translate-y-8 group-hover:translate-y-0 transition-all duration-500 inline-flex items-center gap-2 bg-white text-slate-900 px-5 py-2.5 rounded-full font-bold text-xs uppercase tracking-wider shadow-xl"><i class="fas fa-eye text-blue-600"></i> View Design</span>
+                    </div>
+                </div>
+
+                <div class="break-inside-avoid group relative rounded-2xl overflow-hidden bg-slate-100 shadow-sm hover:shadow-2xl hover:-translate-y-1 transition-all duration-500 cursor-pointer border border-slate-200/50" onclick="openModal('img-modal', 'https://i.postimg.cc/MfYJtkR9/Artboard-1-4x-8-gp.png', 'Design Showcase')">
+                    <img src="https://i.postimg.cc/MfYJtkR9/Artboard-1-4x-8-gp.png" class="w-full h-auto object-cover transition-transform duration-700 group-hover:scale-105" loading="lazy" alt="Design Portfolio">
+                    <div class="absolute inset-0 bg-gradient-to-t from-slate-900/90 via-slate-900/20 to-transparent opacity-0 group-hover:opacity-100 transition-all duration-300 flex items-end justify-center pb-8 backdrop-blur-[2px]">
+                        <span class="transform translate-y-8 group-hover:translate-y-0 transition-all duration-500 inline-flex items-center gap-2 bg-white text-slate-900 px-5 py-2.5 rounded-full font-bold text-xs uppercase tracking-wider shadow-xl"><i class="fas fa-eye text-blue-600"></i> View Design</span>
+                    </div>
+                </div>
+
+                <div class="break-inside-avoid group relative rounded-2xl overflow-hidden bg-slate-100 shadow-sm hover:shadow-2xl hover:-translate-y-1 transition-all duration-500 cursor-pointer border border-slate-200/50" onclick="openModal('img-modal', 'https://i.postimg.cc/MfYJtkR4/Artboard-1-4xkucc.png', 'Design Showcase')">
+                    <img src="https://i.postimg.cc/MfYJtkR4/Artboard-1-4xkucc.png" class="w-full h-auto object-cover transition-transform duration-700 group-hover:scale-105" loading="lazy" alt="Design Portfolio">
+                    <div class="absolute inset-0 bg-gradient-to-t from-slate-900/90 via-slate-900/20 to-transparent opacity-0 group-hover:opacity-100 transition-all duration-300 flex items-end justify-center pb-8 backdrop-blur-[2px]">
+                        <span class="transform translate-y-8 group-hover:translate-y-0 transition-all duration-500 inline-flex items-center gap-2 bg-white text-slate-900 px-5 py-2.5 rounded-full font-bold text-xs uppercase tracking-wider shadow-xl"><i class="fas fa-eye text-blue-600"></i> View Design</span>
+                    </div>
+                </div>
+
+                <div class="break-inside-avoid group relative rounded-2xl overflow-hidden bg-slate-100 shadow-sm hover:shadow-2xl hover:-translate-y-1 transition-all duration-500 cursor-pointer border border-slate-200/50" onclick="openModal('img-modal', 'https://i.postimg.cc/t7bTd9G5/Artboard-14-8-sticker.png', 'Design Showcase')">
+                    <img src="https://i.postimg.cc/t7bTd9G5/Artboard-14-8-sticker.png" class="w-full h-auto object-cover transition-transform duration-700 group-hover:scale-105" loading="lazy" alt="Design Portfolio">
+                    <div class="absolute inset-0 bg-gradient-to-t from-slate-900/90 via-slate-900/20 to-transparent opacity-0 group-hover:opacity-100 transition-all duration-300 flex items-end justify-center pb-8 backdrop-blur-[2px]">
+                        <span class="transform translate-y-8 group-hover:translate-y-0 transition-all duration-500 inline-flex items-center gap-2 bg-white text-slate-900 px-5 py-2.5 rounded-full font-bold text-xs uppercase tracking-wider shadow-xl"><i class="fas fa-eye text-blue-600"></i> View Design</span>
+                    </div>
+                </div>
+
+                <div class="break-inside-avoid group relative rounded-2xl overflow-hidden bg-slate-100 shadow-sm hover:shadow-2xl hover:-translate-y-1 transition-all duration-500 cursor-pointer border border-slate-200/50" onclick="openModal('img-modal', 'https://i.postimg.cc/JHQCKwZC/Artboard-1DRA-Cover.png', 'Design Showcase')">
+                    <img src="https://i.postimg.cc/JHQCKwZC/Artboard-1DRA-Cover.png" class="w-full h-auto object-cover transition-transform duration-700 group-hover:scale-105" loading="lazy" alt="Design Portfolio">
+                    <div class="absolute inset-0 bg-gradient-to-t from-slate-900/90 via-slate-900/20 to-transparent opacity-0 group-hover:opacity-100 transition-all duration-300 flex items-end justify-center pb-8 backdrop-blur-[2px]">
+                        <span class="transform translate-y-8 group-hover:translate-y-0 transition-all duration-500 inline-flex items-center gap-2 bg-white text-slate-900 px-5 py-2.5 rounded-full font-bold text-xs uppercase tracking-wider shadow-xl"><i class="fas fa-eye text-blue-600"></i> View Design</span>
+                    </div>
+                </div>
+
+                <div class="break-inside-avoid group relative rounded-2xl overflow-hidden bg-slate-100 shadow-sm hover:shadow-2xl hover:-translate-y-1 transition-all duration-500 cursor-pointer border border-slate-200/50" onclick="openModal('img-modal', 'https://i.postimg.cc/TL6RcJFR/Artboard-1DRA96x95.png', 'Design Showcase')">
+                    <img src="https://i.postimg.cc/TL6RcJFR/Artboard-1DRA96x95.png" class="w-full h-auto object-cover transition-transform duration-700 group-hover:scale-105" loading="lazy" alt="Design Portfolio">
+                    <div class="absolute inset-0 bg-gradient-to-t from-slate-900/90 via-slate-900/20 to-transparent opacity-0 group-hover:opacity-100 transition-all duration-300 flex items-end justify-center pb-8 backdrop-blur-[2px]">
+                        <span class="transform translate-y-8 group-hover:translate-y-0 transition-all duration-500 inline-flex items-center gap-2 bg-white text-slate-900 px-5 py-2.5 rounded-full font-bold text-xs uppercase tracking-wider shadow-xl"><i class="fas fa-eye text-blue-600"></i> View Design</span>
+                    </div>
+                </div>
+
+                <div class="break-inside-avoid group relative rounded-2xl overflow-hidden bg-slate-100 shadow-sm hover:shadow-2xl hover:-translate-y-1 transition-all duration-500 cursor-pointer border border-slate-200/50" onclick="openModal('img-modal', 'https://i.postimg.cc/1f53TMtH/Artboard-1Dreamers-academy3.png', 'Design Showcase')">
+                    <img src="https://i.postimg.cc/1f53TMtH/Artboard-1Dreamers-academy3.png" class="w-full h-auto object-cover transition-transform duration-700 group-hover:scale-105" loading="lazy" alt="Design Portfolio">
+                    <div class="absolute inset-0 bg-gradient-to-t from-slate-900/90 via-slate-900/20 to-transparent opacity-0 group-hover:opacity-100 transition-all duration-300 flex items-end justify-center pb-8 backdrop-blur-[2px]">
+                        <span class="transform translate-y-8 group-hover:translate-y-0 transition-all duration-500 inline-flex items-center gap-2 bg-white text-slate-900 px-5 py-2.5 rounded-full font-bold text-xs uppercase tracking-wider shadow-xl"><i class="fas fa-eye text-blue-600"></i> View Design</span>
+                    </div>
+                </div>
+
+                <div class="break-inside-avoid group relative rounded-2xl overflow-hidden bg-slate-100 shadow-sm hover:shadow-2xl hover:-translate-y-1 transition-all duration-500 cursor-pointer border border-slate-200/50" onclick="openModal('img-modal', 'https://i.postimg.cc/y3j2cm4n/Artboard-1gp-exce.png', 'Design Showcase')">
+                    <img src="https://i.postimg.cc/y3j2cm4n/Artboard-1gp-exce.png" class="w-full h-auto object-cover transition-transform duration-700 group-hover:scale-105" loading="lazy" alt="Design Portfolio">
+                    <div class="absolute inset-0 bg-gradient-to-t from-slate-900/90 via-slate-900/20 to-transparent opacity-0 group-hover:opacity-100 transition-all duration-300 flex items-end justify-center pb-8 backdrop-blur-[2px]">
+                        <span class="transform translate-y-8 group-hover:translate-y-0 transition-all duration-500 inline-flex items-center gap-2 bg-white text-slate-900 px-5 py-2.5 rounded-full font-bold text-xs uppercase tracking-wider shadow-xl"><i class="fas fa-eye text-blue-600"></i> View Design</span>
+                    </div>
+                </div>
+
+                <div class="break-inside-avoid group relative rounded-2xl overflow-hidden bg-slate-100 shadow-sm hover:shadow-2xl hover:-translate-y-1 transition-all duration-500 cursor-pointer border border-slate-200/50" onclick="openModal('img-modal', 'https://i.postimg.cc/n9p6Xd5w/Artboard-1kuuu.png', 'Design Showcase')">
+                    <img src="https://i.postimg.cc/n9p6Xd5w/Artboard-1kuuu.png" class="w-full h-auto object-cover transition-transform duration-700 group-hover:scale-105" loading="lazy" alt="Design Portfolio">
+                    <div class="absolute inset-0 bg-gradient-to-t from-slate-900/90 via-slate-900/20 to-transparent opacity-0 group-hover:opacity-100 transition-all duration-300 flex items-end justify-center pb-8 backdrop-blur-[2px]">
+                        <span class="transform translate-y-8 group-hover:translate-y-0 transition-all duration-500 inline-flex items-center gap-2 bg-white text-slate-900 px-5 py-2.5 rounded-full font-bold text-xs uppercase tracking-wider shadow-xl"><i class="fas fa-eye text-blue-600"></i> View Design</span>
+                    </div>
+                </div>
+
+                <div class="break-inside-avoid group relative rounded-2xl overflow-hidden bg-slate-100 shadow-sm hover:shadow-2xl hover:-translate-y-1 transition-all duration-500 cursor-pointer border border-slate-200/50" onclick="openModal('img-modal', 'https://i.postimg.cc/BPpRHTf9/Artboard-1meghla.png', 'Design Showcase')">
+                    <img src="https://i.postimg.cc/BPpRHTf9/Artboard-1meghla.png" class="w-full h-auto object-cover transition-transform duration-700 group-hover:scale-105" loading="lazy" alt="Design Portfolio">
+                    <div class="absolute inset-0 bg-gradient-to-t from-slate-900/90 via-slate-900/20 to-transparent opacity-0 group-hover:opacity-100 transition-all duration-300 flex items-end justify-center pb-8 backdrop-blur-[2px]">
+                        <span class="transform translate-y-8 group-hover:translate-y-0 transition-all duration-500 inline-flex items-center gap-2 bg-white text-slate-900 px-5 py-2.5 rounded-full font-bold text-xs uppercase tracking-wider shadow-xl"><i class="fas fa-eye text-blue-600"></i> View Design</span>
+                    </div>
+                </div>
+
+                <div class="break-inside-avoid group relative rounded-2xl overflow-hidden bg-slate-100 shadow-sm hover:shadow-2xl hover:-translate-y-1 transition-all duration-500 cursor-pointer border border-slate-200/50" onclick="openModal('img-modal', 'https://i.postimg.cc/Cn79kGpz/Artboard-1Shahid-minar.png', 'Design Showcase')">
+                    <img src="https://i.postimg.cc/Cn79kGpz/Artboard-1Shahid-minar.png" class="w-full h-auto object-cover transition-transform duration-700 group-hover:scale-105" loading="lazy" alt="Design Portfolio">
+                    <div class="absolute inset-0 bg-gradient-to-t from-slate-900/90 via-slate-900/20 to-transparent opacity-0 group-hover:opacity-100 transition-all duration-300 flex items-end justify-center pb-8 backdrop-blur-[2px]">
+                        <span class="transform translate-y-8 group-hover:translate-y-0 transition-all duration-500 inline-flex items-center gap-2 bg-white text-slate-900 px-5 py-2.5 rounded-full font-bold text-xs uppercase tracking-wider shadow-xl"><i class="fas fa-eye text-blue-600"></i> View Design</span>
+                    </div>
+                </div>
+
+                <div class="break-inside-avoid group relative rounded-2xl overflow-hidden bg-slate-100 shadow-sm hover:shadow-2xl hover:-translate-y-1 transition-all duration-500 cursor-pointer border border-slate-200/50" onclick="openModal('img-modal', 'https://i.postimg.cc/8jPz3w56/DEMO4.png', 'Design Showcase')">
+                    <img src="https://i.postimg.cc/8jPz3w56/DEMO4.png" class="w-full h-auto object-cover transition-transform duration-700 group-hover:scale-105" loading="lazy" alt="Design Portfolio">
+                    <div class="absolute inset-0 bg-gradient-to-t from-slate-900/90 via-slate-900/20 to-transparent opacity-0 group-hover:opacity-100 transition-all duration-300 flex items-end justify-center pb-8 backdrop-blur-[2px]">
+                        <span class="transform translate-y-8 group-hover:translate-y-0 transition-all duration-500 inline-flex items-center gap-2 bg-white text-slate-900 px-5 py-2.5 rounded-full font-bold text-xs uppercase tracking-wider shadow-xl"><i class="fas fa-eye text-blue-600"></i> View Design</span>
+                    </div>
+                </div>
+
+                <div class="break-inside-avoid group relative rounded-2xl overflow-hidden bg-slate-100 shadow-sm hover:shadow-2xl hover:-translate-y-1 transition-all duration-500 cursor-pointer border border-slate-200/50" onclick="openModal('img-modal', 'https://i.postimg.cc/MvKp4tT7/dslfsn-dn-d.png', 'Design Showcase')">
+                    <img src="https://i.postimg.cc/MvKp4tT7/dslfsn-dn-d.png" class="w-full h-auto object-cover transition-transform duration-700 group-hover:scale-105" loading="lazy" alt="Design Portfolio">
+                    <div class="absolute inset-0 bg-gradient-to-t from-slate-900/90 via-slate-900/20 to-transparent opacity-0 group-hover:opacity-100 transition-all duration-300 flex items-end justify-center pb-8 backdrop-blur-[2px]">
+                        <span class="transform translate-y-8 group-hover:translate-y-0 transition-all duration-500 inline-flex items-center gap-2 bg-white text-slate-900 px-5 py-2.5 rounded-full font-bold text-xs uppercase tracking-wider shadow-xl"><i class="fas fa-eye text-blue-600"></i> View Design</span>
+                    </div>
+                </div>
+
+                <div class="break-inside-avoid group relative rounded-2xl overflow-hidden bg-slate-100 shadow-sm hover:shadow-2xl hover:-translate-y-1 transition-all duration-500 cursor-pointer border border-slate-200/50" onclick="openModal('img-modal', 'https://i.postimg.cc/zVtG1WHr/FIX.png', 'Design Showcase')">
+                    <img src="https://i.postimg.cc/zVtG1WHr/FIX.png" class="w-full h-auto object-cover transition-transform duration-700 group-hover:scale-105" loading="lazy" alt="Design Portfolio">
+                    <div class="absolute inset-0 bg-gradient-to-t from-slate-900/90 via-slate-900/20 to-transparent opacity-0 group-hover:opacity-100 transition-all duration-300 flex items-end justify-center pb-8 backdrop-blur-[2px]">
+                        <span class="transform translate-y-8 group-hover:translate-y-0 transition-all duration-500 inline-flex items-center gap-2 bg-white text-slate-900 px-5 py-2.5 rounded-full font-bold text-xs uppercase tracking-wider shadow-xl"><i class="fas fa-eye text-blue-600"></i> View Design</span>
+                    </div>
+                </div>
+
+                <div class="break-inside-avoid group relative rounded-2xl overflow-hidden bg-slate-100 shadow-sm hover:shadow-2xl hover:-translate-y-1 transition-all duration-500 cursor-pointer border border-slate-200/50" onclick="openModal('img-modal', 'https://i.postimg.cc/HrrsWxbY/KURS-re.png', 'Design Showcase')">
+                    <img src="https://i.postimg.cc/HrrsWxbY/KURS-re.png" class="w-full h-auto object-cover transition-transform duration-700 group-hover:scale-105" loading="lazy" alt="Design Portfolio">
+                    <div class="absolute inset-0 bg-gradient-to-t from-slate-900/90 via-slate-900/20 to-transparent opacity-0 group-hover:opacity-100 transition-all duration-300 flex items-end justify-center pb-8 backdrop-blur-[2px]">
+                        <span class="transform translate-y-8 group-hover:translate-y-0 transition-all duration-500 inline-flex items-center gap-2 bg-white text-slate-900 px-5 py-2.5 rounded-full font-bold text-xs uppercase tracking-wider shadow-xl"><i class="fas fa-eye text-blue-600"></i> View Design</span>
+                    </div>
+                </div>
+
+                <div class="break-inside-avoid group relative rounded-2xl overflow-hidden bg-slate-100 shadow-sm hover:shadow-2xl hover:-translate-y-1 transition-all duration-500 cursor-pointer border border-slate-200/50" onclick="openModal('img-modal', 'https://i.postimg.cc/BjjQZ62K/letter.png', 'Design Showcase')">
+                    <img src="https://i.postimg.cc/BjjQZ62K/letter.png" class="w-full h-auto object-cover transition-transform duration-700 group-hover:scale-105" loading="lazy" alt="Design Portfolio">
+                    <div class="absolute inset-0 bg-gradient-to-t from-slate-900/90 via-slate-900/20 to-transparent opacity-0 group-hover:opacity-100 transition-all duration-300 flex items-end justify-center pb-8 backdrop-blur-[2px]">
+                        <span class="transform translate-y-8 group-hover:translate-y-0 transition-all duration-500 inline-flex items-center gap-2 bg-white text-slate-900 px-5 py-2.5 rounded-full font-bold text-xs uppercase tracking-wider shadow-xl"><i class="fas fa-eye text-blue-600"></i> View Design</span>
+                    </div>
+                </div>
+
+                <div class="break-inside-avoid group relative rounded-2xl overflow-hidden bg-slate-100 shadow-sm hover:shadow-2xl hover:-translate-y-1 transition-all duration-500 cursor-pointer border border-slate-200/50" onclick="openModal('img-modal', 'https://i.postimg.cc/0M09XJ1W/mwghla.png', 'Design Showcase')">
+                    <img src="https://i.postimg.cc/0M09XJ1W/mwghla.png" class="w-full h-auto object-cover transition-transform duration-700 group-hover:scale-105" loading="lazy" alt="Design Portfolio">
+                    <div class="absolute inset-0 bg-gradient-to-t from-slate-900/90 via-slate-900/20 to-transparent opacity-0 group-hover:opacity-100 transition-all duration-300 flex items-end justify-center pb-8 backdrop-blur-[2px]">
+                        <span class="transform translate-y-8 group-hover:translate-y-0 transition-all duration-500 inline-flex items-center gap-2 bg-white text-slate-900 px-5 py-2.5 rounded-full font-bold text-xs uppercase tracking-wider shadow-xl"><i class="fas fa-eye text-blue-600"></i> View Design</span>
+                    </div>
+                </div>
+
+                <div class="break-inside-avoid group relative rounded-2xl overflow-hidden bg-slate-100 shadow-sm hover:shadow-2xl hover:-translate-y-1 transition-all duration-500 cursor-pointer border border-slate-200/50" onclick="openModal('img-modal', 'https://i.postimg.cc/WtS2Mrnp/Snap-the-News-Skip-the-intro.png', 'Design Showcase')">
+                    <img src="https://i.postimg.cc/WtS2Mrnp/Snap-the-News-Skip-the-intro.png" class="w-full h-auto object-cover transition-transform duration-700 group-hover:scale-105" loading="lazy" alt="Design Portfolio">
+                    <div class="absolute inset-0 bg-gradient-to-t from-slate-900/90 via-slate-900/20 to-transparent opacity-0 group-hover:opacity-100 transition-all duration-300 flex items-end justify-center pb-8 backdrop-blur-[2px]">
+                        <span class="transform translate-y-8 group-hover:translate-y-0 transition-all duration-500 inline-flex items-center gap-2 bg-white text-slate-900 px-5 py-2.5 rounded-full font-bold text-xs uppercase tracking-wider shadow-xl"><i class="fas fa-eye text-blue-600"></i> View Design</span>
+                    </div>
+                </div>
+
+                <div class="break-inside-avoid group relative rounded-2xl overflow-hidden bg-slate-100 shadow-sm hover:shadow-2xl hover:-translate-y-1 transition-all duration-500 cursor-pointer border border-slate-200/50" onclick="openModal('img-modal', 'https://i.postimg.cc/MvTztTPv/Target-Hsc.png', 'Design Showcase')">
+                    <img src="https://i.postimg.cc/MvTztTPv/Target-Hsc.png" class="w-full h-auto object-cover transition-transform duration-700 group-hover:scale-105" loading="lazy" alt="Design Portfolio">
+                    <div class="absolute inset-0 bg-gradient-to-t from-slate-900/90 via-slate-900/20 to-transparent opacity-0 group-hover:opacity-100 transition-all duration-300 flex items-end justify-center pb-8 backdrop-blur-[2px]">
+                        <span class="transform translate-y-8 group-hover:translate-y-0 transition-all duration-500 inline-flex items-center gap-2 bg-white text-slate-900 px-5 py-2.5 rounded-full font-bold text-xs uppercase tracking-wider shadow-xl"><i class="fas fa-eye text-blue-600"></i> View Design</span>
+                    </div>
+                </div>
+
+                <div class="break-inside-avoid group relative rounded-2xl overflow-hidden bg-slate-100 shadow-sm hover:shadow-2xl hover:-translate-y-1 transition-all duration-500 cursor-pointer border border-slate-200/50" onclick="openModal('img-modal', 'https://i.postimg.cc/qz54FTSm/Unifab-Business-card.png', 'Design Showcase')">
+                    <img src="https://i.postimg.cc/qz54FTSm/Unifab-Business-card.png" class="w-full h-auto object-cover transition-transform duration-700 group-hover:scale-105" loading="lazy" alt="Design Portfolio">
+                    <div class="absolute inset-0 bg-gradient-to-t from-slate-900/90 via-slate-900/20 to-transparent opacity-0 group-hover:opacity-100 transition-all duration-300 flex items-end justify-center pb-8 backdrop-blur-[2px]">
+                        <span class="transform translate-y-8 group-hover:translate-y-0 transition-all duration-500 inline-flex items-center gap-2 bg-white text-slate-900 px-5 py-2.5 rounded-full font-bold text-xs uppercase tracking-wider shadow-xl"><i class="fas fa-eye text-blue-600"></i> View Design</span>
+                    </div>
+                </div>
+
+                <div class="break-inside-avoid group relative rounded-2xl overflow-hidden bg-slate-100 shadow-sm hover:shadow-2xl hover:-translate-y-1 transition-all duration-500 cursor-pointer border border-slate-200/50" onclick="openModal('img-modal', 'https://i.postimg.cc/t7n1kBs0/Usman-Hadi.png', 'Design Showcase')">
+                    <img src="https://i.postimg.cc/t7n1kBs0/Usman-Hadi.png" class="w-full h-auto object-cover transition-transform duration-700 group-hover:scale-105" loading="lazy" alt="Design Portfolio">
+                    <div class="absolute inset-0 bg-gradient-to-t from-slate-900/90 via-slate-900/20 to-transparent opacity-0 group-hover:opacity-100 transition-all duration-300 flex items-end justify-center pb-8 backdrop-blur-[2px]">
+                        <span class="transform translate-y-8 group-hover:translate-y-0 transition-all duration-500 inline-flex items-center gap-2 bg-white text-slate-900 px-5 py-2.5 rounded-full font-bold text-xs uppercase tracking-wider shadow-xl"><i class="fas fa-eye text-blue-600"></i> View Design</span>
+                    </div>
+                </div>
+
+                <div class="break-inside-avoid group relative rounded-2xl overflow-hidden bg-slate-100 shadow-sm hover:shadow-2xl hover:-translate-y-1 transition-all duration-500 cursor-pointer border border-slate-200/50" onclick="openModal('img-modal', 'https://i.postimg.cc/tYMpcjw2/writeopia.png', 'Design Showcase')">
+                    <img src="https://i.postimg.cc/tYMpcjw2/writeopia.png" class="w-full h-auto object-cover transition-transform duration-700 group-hover:scale-105" loading="lazy" alt="Design Portfolio">
+                    <div class="absolute inset-0 bg-gradient-to-t from-slate-900/90 via-slate-900/20 to-transparent opacity-0 group-hover:opacity-100 transition-all duration-300 flex items-end justify-center pb-8 backdrop-blur-[2px]">
+                        <span class="transform translate-y-8 group-hover:translate-y-0 transition-all duration-500 inline-flex items-center gap-2 bg-white text-slate-900 px-5 py-2.5 rounded-full font-bold text-xs uppercase tracking-wider shadow-xl"><i class="fas fa-eye text-blue-600"></i> View Design</span>
+                    </div>
+                </div>
+
+                <div class="break-inside-avoid group relative rounded-2xl overflow-hidden bg-slate-100 shadow-sm hover:shadow-2xl hover:-translate-y-1 transition-all duration-500 cursor-pointer border border-slate-200/50" onclick="openModal('img-modal', 'https://i.postimg.cc/VdVmh8pZ/aya-jana-21-ba-ya-ca-ganaya-ga-ya-ga-o-sa-ba-da-kata-da-sa-pa-la-na.png', 'Design Showcase')">
+                    <img src="https://i.postimg.cc/VdVmh8pZ/aya-jana-21-ba-ya-ca-ganaya-ga-ya-ga-o-sa-ba-da-kata-da-sa-pa-la-na.png" class="w-full h-auto object-cover transition-transform duration-700 group-hover:scale-105" loading="lazy" alt="Design Portfolio">
+                    <div class="absolute inset-0 bg-gradient-to-t from-slate-900/90 via-slate-900/20 to-transparent opacity-0 group-hover:opacity-100 transition-all duration-300 flex items-end justify-center pb-8 backdrop-blur-[2px]">
+                        <span class="transform translate-y-8 group-hover:translate-y-0 transition-all duration-500 inline-flex items-center gap-2 bg-white text-slate-900 px-5 py-2.5 rounded-full font-bold text-xs uppercase tracking-wider shadow-xl"><i class="fas fa-eye text-blue-600"></i> View Design</span>
+                    </div>
+                </div>
+
+                <div class="break-inside-avoid group relative rounded-2xl overflow-hidden bg-slate-100 shadow-sm hover:shadow-2xl hover:-translate-y-1 transition-all duration-500 cursor-pointer border border-slate-200/50" onclick="openModal('img-modal', 'https://i.postimg.cc/dhZwPfKD/e\'i-nababara-sa-ba-na-la-ya-na-ra-rana-ra-na-ta-cala-asa-na-nabaha-ta-sa-tala.png', 'Design Showcase')">
+                    <img src="https://i.postimg.cc/dhZwPfKD/e'i-nababara-sa-ba-na-la-ya-na-ra-rana-ra-na-ta-cala-asa-na-nabaha-ta-sa-tala.png" class="w-full h-auto object-cover transition-transform duration-700 group-hover:scale-105" loading="lazy" alt="Design Portfolio">
+                    <div class="absolute inset-0 bg-gradient-to-t from-slate-900/90 via-slate-900/20 to-transparent opacity-0 group-hover:opacity-100 transition-all duration-300 flex items-end justify-center pb-8 backdrop-blur-[2px]">
+                        <span class="transform translate-y-8 group-hover:translate-y-0 transition-all duration-500 inline-flex items-center gap-2 bg-white text-slate-900 px-5 py-2.5 rounded-full font-bold text-xs uppercase tracking-wider shadow-xl"><i class="fas fa-eye text-blue-600"></i> View Design</span>
+                    </div>
+                </div>
+
+                <div class="break-inside-avoid group relative rounded-2xl overflow-hidden bg-slate-100 shadow-sm hover:shadow-2xl hover:-translate-y-1 transition-all duration-500 cursor-pointer border border-slate-200/50" onclick="openModal('img-modal', 'https://i.postimg.cc/sQsrWDGY/da-na-ka-a-ya-sa-inama-na-ta.png', 'Design Showcase')">
+                    <img src="https://i.postimg.cc/sQsrWDGY/da-na-ka-a-ya-sa-inama-na-ta.png" class="w-full h-auto object-cover transition-transform duration-700 group-hover:scale-105" loading="lazy" alt="Design Portfolio">
+                    <div class="absolute inset-0 bg-gradient-to-t from-slate-900/90 via-slate-900/20 to-transparent opacity-0 group-hover:opacity-100 transition-all duration-300 flex items-end justify-center pb-8 backdrop-blur-[2px]">
+                        <span class="transform translate-y-8 group-hover:translate-y-0 transition-all duration-500 inline-flex items-center gap-2 bg-white text-slate-900 px-5 py-2.5 rounded-full font-bold text-xs uppercase tracking-wider shadow-xl"><i class="fas fa-eye text-blue-600"></i> View Design</span>
+                    </div>
+                </div>
+
+                <div class="break-inside-avoid group relative rounded-2xl overflow-hidden bg-slate-100 shadow-sm hover:shadow-2xl hover:-translate-y-1 transition-all duration-500 cursor-pointer border border-slate-200/50" onclick="openModal('img-modal', 'https://i.postimg.cc/d78FDT3D/yasa-ra-ja-la-sa-ta-da-na-ta-esa-sa-ya-sana.png', 'Design Showcase')">
+                    <img src="https://i.postimg.cc/d78FDT3D/yasa-ra-ja-la-sa-ta-da-na-ta-esa-sa-ya-sana.png" class="w-full h-auto object-cover transition-transform duration-700 group-hover:scale-105" loading="lazy" alt="Design Portfolio">
+                    <div class="absolute inset-0 bg-gradient-to-t from-slate-900/90 via-slate-900/20 to-transparent opacity-0 group-hover:opacity-100 transition-all duration-300 flex items-end justify-center pb-8 backdrop-blur-[2px]">
+                        <span class="transform translate-y-8 group-hover:translate-y-0 transition-all duration-500 inline-flex items-center gap-2 bg-white text-slate-900 px-5 py-2.5 rounded-full font-bold text-xs uppercase tracking-wider shadow-xl"><i class="fas fa-eye text-blue-600"></i> View Design</span>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Video Editing Section -->
+    <section id="video" class="py-24 bg-slate-50 border-t border-slate-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <span class="text-blue-600 font-semibold tracking-wider text-sm uppercase">Creative Expertise</span>
+                <h2 class="text-3xl md:text-4xl font-bold text-slate-900 serif-font mt-2">Video Editing</h2>
+                <div class="w-24 h-1 bg-blue-500 mx-auto rounded-full mt-4"></div>
+                <div class="flex flex-wrap justify-center gap-4 mt-8">
+                    <span class="px-4 py-2 bg-white rounded-lg border border-slate-200 text-xs font-bold text-slate-600 shadow-sm"><i class="fas fa-film text-purple-500 mr-2"></i> Premiere Pro</span>
+                    <span class="px-4 py-2 bg-white rounded-lg border border-slate-200 text-xs font-bold text-slate-600 shadow-sm"><i class="fas fa-video text-emerald-500 mr-2"></i> CapCut</span>
+                </div>
+            </div>
+
+            <!-- Reliable Video Gallery (Links to avoid FB embed blocks) -->
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                
+                <!-- Video Item 1 (Reel) -->
+                <a href="https://www.facebook.com/reel/1727724205309019/" target="_blank" class="group relative rounded-2xl overflow-hidden bg-slate-900 shadow-sm hover:shadow-xl transition-all duration-300 border border-slate-200 aspect-[9/16] md:aspect-video block">
+                    <img src="https://images.unsplash.com/photo-1574717024653-61fd2cf4d44d?q=80&w=2070&auto=format&fit=crop" class="w-full h-full object-cover opacity-80 group-hover:opacity-60 transition-opacity duration-500" alt="Video Thumbnail">
+                    <div class="absolute inset-0 flex items-center justify-center">
+                        <div class="w-16 h-16 bg-blue-600/90 backdrop-blur-md rounded-full flex items-center justify-center group-hover:scale-110 transition-transform shadow-lg">
+                            <i class="fas fa-play text-white text-xl ml-1"></i>
+                        </div>
+                    </div>
+                    <div class="absolute bottom-0 left-0 right-0 p-5 bg-gradient-to-t from-slate-900 via-slate-900/80 to-transparent">
+                        <h4 class="text-white font-bold text-lg leading-tight">Facebook Reel Highlight</h4>
+                        <p class="text-slate-300 text-xs mt-2 font-medium tracking-wide uppercase flex items-center">Watch on Facebook <i class="fas fa-external-link-alt ml-2"></i></p>
+                    </div>
+                </a>
+
+                <!-- Video Item 2 (InkyThought) -->
+                <a href="https://www.facebook.com/InkyThought/videos/768584002169809/" target="_blank" class="group relative rounded-2xl overflow-hidden bg-slate-900 shadow-sm hover:shadow-xl transition-all duration-300 border border-slate-200 aspect-video block">
+                    <img src="https://images.unsplash.com/photo-1611162617474-5b21e879e113?q=80&w=1974&auto=format&fit=crop" class="w-full h-full object-cover opacity-80 group-hover:opacity-60 transition-opacity duration-500" alt="Video Thumbnail">
+                    <div class="absolute inset-0 flex items-center justify-center">
+                        <div class="w-16 h-16 bg-blue-600/90 backdrop-blur-md rounded-full flex items-center justify-center group-hover:scale-110 transition-transform shadow-lg">
+                            <i class="fas fa-play text-white text-xl ml-1"></i>
+                        </div>
+                    </div>
+                    <div class="absolute bottom-0 left-0 right-0 p-5 bg-gradient-to-t from-slate-900 via-slate-900/80 to-transparent">
+                        <h4 class="text-white font-bold text-lg leading-tight">InkyThought Production</h4>
+                        <p class="text-slate-300 text-xs mt-2 font-medium tracking-wide uppercase flex items-center">Watch on Facebook <i class="fas fa-external-link-alt ml-2"></i></p>
+                    </div>
+                </a>
+
+                <!-- Video Item 3 (KUCC Official) -->
+                <a href="https://www.facebook.com/kuccofficial/videos/1553833268786730/" target="_blank" class="group relative rounded-2xl overflow-hidden bg-slate-900 shadow-sm hover:shadow-xl transition-all duration-300 border border-slate-200 aspect-video block">
+                    <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?q=80&w=2071&auto=format&fit=crop" class="w-full h-full object-cover opacity-80 group-hover:opacity-60 transition-opacity duration-500" alt="Video Thumbnail">
+                    <div class="absolute inset-0 flex items-center justify-center">
+                        <div class="w-16 h-16 bg-blue-600/90 backdrop-blur-md rounded-full flex items-center justify-center group-hover:scale-110 transition-transform shadow-lg">
+                            <i class="fas fa-play text-white text-xl ml-1"></i>
+                        </div>
+                    </div>
+                    <div class="absolute bottom-0 left-0 right-0 p-5 bg-gradient-to-t from-slate-900 via-slate-900/80 to-transparent">
+                        <h4 class="text-white font-bold text-lg leading-tight">KUCC Official Video</h4>
+                        <p class="text-slate-300 text-xs mt-2 font-medium tracking-wide uppercase flex items-center">Watch on Facebook <i class="fas fa-external-link-alt ml-2"></i></p>
+                    </div>
+                </a>
+
+                <!-- Video Item 4 (Promo Video 1) -->
+                <a href="https://www.facebook.com/61580942702757/videos/1212759423946096/" target="_blank" class="group relative rounded-2xl overflow-hidden bg-slate-900 shadow-sm hover:shadow-xl transition-all duration-300 border border-slate-200 aspect-video block">
+                    <img src="https://images.unsplash.com/photo-1536240478700-b869070f9279?q=80&w=2000&auto=format&fit=crop" class="w-full h-full object-cover opacity-80 group-hover:opacity-60 transition-opacity duration-500" alt="Video Thumbnail">
+                    <div class="absolute inset-0 flex items-center justify-center">
+                        <div class="w-16 h-16 bg-blue-600/90 backdrop-blur-md rounded-full flex items-center justify-center group-hover:scale-110 transition-transform shadow-lg">
+                            <i class="fas fa-play text-white text-xl ml-1"></i>
+                        </div>
+                    </div>
+                    <div class="absolute bottom-0 left-0 right-0 p-5 bg-gradient-to-t from-slate-900 via-slate-900/80 to-transparent">
+                        <h4 class="text-white font-bold text-lg leading-tight">Project Promo</h4>
+                        <p class="text-slate-300 text-xs mt-2 font-medium tracking-wide uppercase flex items-center">Watch on Facebook <i class="fas fa-external-link-alt ml-2"></i></p>
+                    </div>
+                </a>
+
+                <!-- Video Item 5 (Promo Video 2) -->
+                <a href="https://www.facebook.com/61551385165509/videos/1765688127344857/" target="_blank" class="group relative rounded-2xl overflow-hidden bg-slate-900 shadow-sm hover:shadow-xl transition-all duration-300 border border-slate-200 aspect-video block lg:col-span-2">
+                    <img src="https://images.unsplash.com/photo-1492691527719-9d1e07e534b4?q=80&w=2071&auto=format&fit=crop" class="w-full h-full object-cover opacity-80 group-hover:opacity-60 transition-opacity duration-500" alt="Video Thumbnail">
+                    <div class="absolute inset-0 flex items-center justify-center">
+                        <div class="w-16 h-16 bg-blue-600/90 backdrop-blur-md rounded-full flex items-center justify-center group-hover:scale-110 transition-transform shadow-lg">
+                            <i class="fas fa-play text-white text-xl ml-1"></i>
+                        </div>
+                    </div>
+                    <div class="absolute bottom-0 left-0 right-0 p-5 bg-gradient-to-t from-slate-900 via-slate-900/80 to-transparent">
+                        <h4 class="text-white font-bold text-lg leading-tight">Event Coverage</h4>
+                        <p class="text-slate-300 text-xs mt-2 font-medium tracking-wide uppercase flex items-center">Watch on Facebook <i class="fas fa-external-link-alt ml-2"></i></p>
+                    </div>
+                </a>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer / Contact -->
+    <footer id="contact" class="py-24 bg-slate-50 border-t border-slate-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-2 gap-16">
+                <div>
+                    <h2 class="text-3xl md:text-4xl font-bold serif-font mb-6 text-slate-900">Let's Connect</h2>
+                    <p class="text-slate-600 mb-8 text-lg">
+                        I am open to collaborations in community leadership, employer branding, and creative communication projects.
+                    </p>
+                    <div class="space-y-6">
+                        <div class="flex items-center">
+                            <div class="w-10 h-10 bg-white rounded-full flex items-center justify-center mr-4 shadow-sm border border-slate-100">
+                                <i class="fas fa-envelope text-blue-600"></i>
+                            </div>
+                            <p class="font-bold text-slate-900">uzzalhrahman@gmail.com</p>
+                        </div>
+                        <div class="flex items-center">
+                            <div class="w-10 h-10 bg-white rounded-full flex items-center justify-center mr-4 shadow-sm border border-slate-100">
+                                <i class="fab fa-linkedin-in text-blue-600"></i>
+                            </div>
+                            <a href="https://www.linkedin.com/in/md-ashikur551/" target="_blank" class="font-bold text-slate-900 hover:text-blue-600 transition-colors">LinkedIn Profile</a>
+                        </div>
+                        <div class="flex items-center">
+                            <div class="w-10 h-10 bg-white rounded-full flex items-center justify-center mr-4 shadow-sm border border-slate-100">
+                                <i class="fab fa-facebook-f text-blue-600"></i>
+                            </div>
+                            <a href="https://www.facebook.com/ashikur.rahman.uzzal.837021/" target="_blank" class="font-bold text-slate-900 hover:text-blue-600 transition-colors">Facebook Profile</a>
+                        </div>
+                        <div class="flex items-center">
+                            <div class="w-10 h-10 bg-white rounded-full flex items-center justify-center mr-4 shadow-sm border border-slate-100">
+                                <i class="fas fa-phone-alt text-blue-600"></i>
+                            </div>
+                            <p class="font-bold text-slate-900">+880 1971 200838</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div>
+                    <form onsubmit="event.preventDefault();" class="bg-white p-8 rounded-2xl shadow-sm border border-slate-200 space-y-4">
+                        <input type="text" placeholder="Your Name" class="w-full px-4 py-3 border border-slate-300 rounded-lg focus:ring-2 focus:ring-blue-500 outline-none">
+                        <input type="email" placeholder="Your Email" class="w-full px-4 py-3 border border-slate-300 rounded-lg focus:ring-2 focus:ring-blue-500 outline-none">
+                        <textarea rows="4" placeholder="Your Message" class="w-full px-4 py-3 border border-slate-300 rounded-lg focus:ring-2 focus:ring-blue-500 outline-none resize-none"></textarea>
+                        <button class="w-full bg-slate-900 text-white font-bold py-4 rounded-lg hover:bg-blue-600 transition-colors shadow-md">Send Message</button>
+                    </form>
+                </div>
+            </div>
+            <div class="mt-16 pt-8 border-t border-slate-200 text-center text-slate-500 text-sm">
+                &copy; 2026 Md. Ashikur Rahman. All rights reserved.
+            </div>
+        </div>
+    </footer>
+
+    <!-- Modals -->
+    <div id="img-modal" class="modal" onclick="closeModal('img-modal')">
+        <span class="close-modal absolute top-6 right-8">&times;</span>
+        <div class="modal-content flex flex-col items-center justify-center h-full">
+            <img id="modal-img-src" src="" alt="View" class="max-h-[80vh] w-auto rounded-lg shadow-2xl">
+            <p id="modal-caption" class="text-white mt-4 text-lg font-medium"></p>
+        </div>
+    </div>
+
+    <script>
+        // Navbar logic
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 20) {
+                navbar.classList.add('bg-white/95', 'backdrop-blur-md', 'shadow-sm');
+            } else {
+                navbar.classList.remove('bg-white/95', 'backdrop-blur-md', 'shadow-sm');
+            }
+        });
+
+        // Modal functions
+        function openModal(modalId, source = null, caption = null) {
+            const modal = document.getElementById(modalId);
+            modal.style.display = "block";
+            
+            if (modalId === 'img-modal' && source) {
+                document.getElementById('modal-img-src').src = source;
+                document.getElementById('modal-caption').innerText = caption;
+            }
+        }
+
+        function closeModal(modalId) {
+            document.getElementById(modalId).style.display = "none";
+        }
+    </script>
+</body>
+</html>
